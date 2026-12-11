@@ -6,11 +6,12 @@ import CountryDetails from './components/CountryDetails';
 import { useState } from 'react'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { useEffect } from 'react';
+import type { Region } from './types';
 
 export default function App(){
 
   const [getCountry , setGetCountry] = useState('');
-  const [ selectedRegion , setSelectedRegion] = useState('')
+  const [ selectedRegion , setSelectedRegion] = useState<Region | ''>('');
   const [darkMode , setDarkMode] = useState(()=> {
 
     return localStorage.getItem('theme') === 'dark'

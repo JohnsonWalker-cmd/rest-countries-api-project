@@ -1,6 +1,7 @@
 import { useState } from 'react'
+import type { FilterProps } from '../types';
 
-export default function Filter({setSelectedRegion}){
+export default function Filter({setSelectedRegion}: FilterProps){
     const [ dropdown , setDropdown] = useState(false);
 
 
@@ -16,7 +17,7 @@ export default function Filter({setSelectedRegion}){
             {dropdown && <div className="absolute  bg-white rounded-md p-4 shadow-sm w-full dark:text-grey-400 dark:bg-grey-950">
                 <ul className="space-y-2">
                     <li className="cursor-pointer hover:font-semibold" onClick={()=> {setSelectedRegion('Africa'); setDropdown(false)}}>Africa</li>
-                    <li className="cursor-pointer hover:font-semibold" onClick={()=> {setSelectedRegion('America'); setDropdown(false)}}>America</li>
+                    <li className="cursor-pointer hover:font-semibold" onClick={()=> {setSelectedRegion('Americas'); setDropdown(false)}}>America</li>
                     <li className="cursor-pointer hover:font-semibold" onClick={()=> {setSelectedRegion('Asia');  setDropdown(false)}}>Asia</li>
                     <li className="cursor-pointer hover:font-semibold" onClick={()=> {setSelectedRegion('Europe'); setDropdown(false)}}>Europe</li>
                     <li className="cursor-pointer hover:font-semibold" onClick={()=> {setSelectedRegion('Oceania'); setDropdown(false)}}>Oceania</li>

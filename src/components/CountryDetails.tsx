@@ -1,19 +1,21 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
+import type { Country } from "../types";
 
 export default function CountryDetails() {
-  const { name } = useParams();
+  const { name } = useParams<{ name: string }>();
   const navigate = useNavigate();
-  const [country, setCountry] = useState(null);
+  const [country, setCountry] = useState<Country | null>(null);
 
   useEffect(() => {
+    if(!name) return;
     fetch('/data.json')
       .then((response) => response.json())
-      .then((data) => {
+      .then((data: Country[]) => {
         const foundCountry = data.find((item) => item.name === name);
-        setCountry(foundCountry);
+        setCountry(foundCountry ?? null);
       })
-      .catch((error) => {
+      .catch((error:unknown) => {
         console.error('Promise rejected with:', error);
       });
   }, [name]);
@@ -67,18 +69,18 @@ export default function CountryDetails() {
               </p>
               <p>
                 <span className="font-semibold">Capital:</span>{' '}
-                <span className="text-gray-400">{country.capital}</span>
+                <span className="text-gray-400">{country.capital ?? 'N/A'}</span>
               </p>
             </div>
 
             <div className="flex flex-col gap-3">
               <p>
                 <span className="font-semibold">Top Level Domain:</span>{' '}
-                <span className="text-gray-400">{country.topLevelDomain}</span>
+                <span className="text-gray-400">{country.topLevelDomain.join(', ')}</span>
               </p>
               <p>
                 <span className="font-semibold">Currencies:</span>{' '}
-                <span className="text-gray-400">{country.currencies[0].name}</span>
+                <span className="text-gray-400">{country.currencies?.[0]?.name ?? 'N/A'}</span>
               </p>
               <p>
                 <span className="font-semibold">Languages:</span>{' '}

@@ -1,6 +1,5 @@
-
-
-export default function Searchbar({getCountry , setGetCountry}){
+import type { searchbarProps } from "../types";
+export default function Searchbar({getCountry , setGetCountry}:searchbarProps){
     
     return (
         <div className="relative m-4 md:w-96">
