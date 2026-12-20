@@ -3,30 +3,20 @@ import Searchbar from './components/Searchbar';
 import Filter from './components/Filter';
 import Countries from './components/Countries';
 import CountryDetails from './components/CountryDetails';
-import { useState } from 'react'
+import { useEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { useEffect } from 'react';
 import type { Region } from './types';
 
 export default function App(){
 
   const [getCountry , setGetCountry] = useState('');
   const [ selectedRegion , setSelectedRegion] = useState<Region | ''>('');
-  const [darkMode , setDarkMode] = useState(()=> {
+  const [darkMode, setDarkMode] = useState(() => localStorage.getItem('theme') === 'dark');
 
-    return localStorage.getItem('theme') === 'dark'
-  });
-
-  useEffect(()=> {
-    console.log('useEffect running, darkMode:', darkMode)
-    if(darkMode){
-      document.documentElement.classList.add('dark')
-      localStorage.setItem('theme' , 'dark')
-    }else{
-      document.documentElement.classList.remove('dark')
-      localStorage.setItem('theme' , 'light')
-    }
-  } , [darkMode])
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', darkMode);
+    localStorage.setItem('theme', darkMode ? 'dark' : 'light');
+  }, [darkMode]);
 
   return (
     <Router>
